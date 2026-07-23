@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found — Spee Aligner</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#f5f4f1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/enhance.css">
+  <style>
+    #e404 { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 6% 80px; position: relative; overflow: hidden; }
+    #e404::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(10,10,11,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(10,10,11,.04) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 62%); mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 62%); }
+    .e404-in { position: relative; z-index: 1; max-width: 560px; }
+    .e404-eye { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: #5a5a5a; margin-bottom: 28px; }
+    .e404-eye::before { content: ""; width: 28px; height: 1px; background: var(--red); }
+    .e404-code { font-size: clamp(88px, 18vw, 168px); font-weight: 600; line-height: .9; letter-spacing: -.05em; color: var(--ink); margin-bottom: 20px; }
+    .e404-code em { font-style: normal; color: var(--red); }
+    .e404-h { font-size: clamp(22px, 3vw, 32px); font-weight: 600; letter-spacing: -.03em; color: var(--ink); margin-bottom: 16px; }
+    .e404-p { font-size: 16px; font-weight: 300; line-height: 1.6; color: #4a4a52; margin-bottom: 36px; }
+    .e404-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="/" class="nav__logo" aria-label="Spee Aligner — home">
+        <img src="images/logo.png" alt="Spee Aligner" width="34" height="43">
+      </a>
+      <div class="nav__links">
+        <a href="/" class="nav__link">Home</a>
+        <a href="treatment-plans.html" class="nav__link">Treatment Plans</a>
+        <a href="clear-aligners.html" class="nav__link">Clear Aligners</a>
+        <a href="submit-case.html" class="nav__link">Submit Your Case</a>
+        <a href="contact.html" class="nav__link">Get In Touch</a>
+        <a href="submit-case.html" class="nav__cta">Submit a case <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </nav>
+  <main id="main">
+    <section id="e404">
+      <div class="e404-in">
+        <div class="e404-eye">Spee Aligner</div>
+        <div class="e404-code">4<em>0</em>4</div>
+        <h1 class="e404-h">This page didn't finish.</h1>
+        <p class="e404-p">The page you're looking for has moved or never existed. Let's get you back to a plan that does.</p>
+        <div class="e404-actions">
+          <a class="sph-p" href="/">Back to home
+            <svg class="sph-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a>
+          <a class="sph-g" href="submit-case.html">Submit a case</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html>

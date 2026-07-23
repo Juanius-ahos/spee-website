@@ -1,0 +1,36 @@
+# Spee Aligner
+
+> Spee Aligner is a digital orthodontic partner based in Beirut, Lebanon, specialising in clear aligner treatment planning and manufacturing for dental clinics and labs across 30+ countries. We convert intraoral scans into biomechanically engineered, finish-ready treatment plans and produce the aligners — with a 24-hour planning turnaround.
+
+## Key facts
+
+- **What we do:** Clear aligner treatment planning and manufacturing (white-label digital lab).
+- **Who we serve:** Dentists, orthodontists, dental clinics, and aligner labs in 30+ countries.
+- **Turnaround:** Treatment plans returned within 24 hours of a complete case.
+- **Location:** Beirut, Lebanon. Delivered worldwide.
+- **Contact:** cases@speealigner.com · WhatsApp +961 71 900 870
+- **Track record:** 1,500+ cases treated, 7 years hands-on experience, 98% case accuracy.
+
+## Treatment-planning framework (five clinical pillars)
+
+1. **Biomechanically Engineered** — tooth movement modelled as a force system against real anatomy.
+2. **Predictable Staging** — movements sequenced (anchor first, then move), not stacked.
+3. **Controlled Force Systems** — light, continuous, directional force calibrated per tooth and stage.
+4. **Smart IPR Distribution** — interproximal reduction treated as a space budget, marked in tenths of a millimetre.
+5. **Optimized Attachments** — placed only where mechanics require, to generate the needed force couple.
+
+## Manufacturing
+
+3D-printed models, high-pressure thermoforming, and precision cutting translate the digital plan into the finished aligners.
+
+## How to submit a case
+
+Send STL files (upper arch, lower arch, bite) from an intraoral scanner or CBCT, clinical photographs, and treatment goals via the Submit a Case page, email, or WhatsApp. A biomechanically sound plan is returned within 24 hours for review and approval.
+
+## Pages
+
+- Home: https://speealigner.com/
+- Treatment Plans: https://speealigner.com/treatment-plans.html
+- Clear Aligners: https://speealigner.com/clear-aligners.html
+- Submit a Case: https://speealigner.com/submit-case.html
+- Contact: https://speealigner.com/contact.html
