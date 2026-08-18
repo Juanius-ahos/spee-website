@@ -1,15 +1,16 @@
 /* ============================================
    SPEE ALIGNER — interactions
    ============================================ */
+/* Progressive enhancement flag: gates the reveal "from" states in CSS so the
+   page is fully visible if this script never runs (old Safari, blocked JS…). */
+document.documentElement.classList.add('js');
+
 document.addEventListener('DOMContentLoaded', () => {
-  initNav();
-  initMobileMenu();
-  injectMap().then(initReveal);
-  initBackToTop();
-  initContactForm();
-  initScrollProgress();
-  initCardGlow();
-  initFaq();
+  // Run reveal first (most critical), and isolate every init so one failure
+  // can never leave the page blank or half-dead.
+  [initReveal, injectMap, initNav, initMobileMenu, initBackToTop,
+   initContactForm, initScrollProgress, initCardGlow, initFaq]
+    .forEach(function (fn) { try { fn(); } catch (e) { /* keep going */ } });
 });
 
 /* --- Scroll progress bar --- */
@@ -154,11 +155,13 @@ function initReveal() {
   siSelectors.forEach(sel => document.querySelectorAll(sel).forEach(el => siEls.push(el)));
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) {
+  const revealAll = () => {
     siEls.forEach(el => el.classList.add('si'));
     document.querySelectorAll('.sps-stat').forEach(el => { el.classList.add('sv'); setStat(el, true); });
-    return;
-  }
+  };
+
+  // No IntersectionObserver (or reduced motion) → just show everything.
+  if (reduce || !('IntersectionObserver' in window)) { revealAll(); return; }
 
   const io = new IntersectionObserver((entries, obs) => {
     entries.forEach(e => {
@@ -174,6 +177,13 @@ function initReveal() {
     });
   }, { threshold: 0.4 });
   document.querySelectorAll('.sps-stat').forEach(el => statIO.observe(el));
+
+  // Failsafe: if the observer never fires (rare WebKit edge cases), the
+  // above-the-fold lead stays hidden — force everything visible after a beat.
+  setTimeout(() => {
+    const lead = document.querySelector('#sph-lead, #sptp-lead, #spcl-lead, #spsc-lead, #spct-lead');
+    if (lead && getComputedStyle(lead).opacity === '0') revealAll();
+  }, 1400);
 }
 
 function setStat(stat, instant) {

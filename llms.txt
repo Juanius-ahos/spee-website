@@ -8,7 +8,7 @@
 - **Who we serve:** Dentists, orthodontists, dental clinics, and aligner labs in 30+ countries.
 - **Turnaround:** Treatment plans returned within 24 hours of a complete case.
 - **Location:** Beirut, Lebanon. Delivered worldwide.
-- **Contact:** cases@speealigner.com · WhatsApp +961 71 900 870
+- **Contact:** cases@speealigner.com
 - **Track record:** 1,500+ cases treated, 7 years hands-on experience, 98% case accuracy.
 
 ## Treatment-planning framework (five clinical pillars)
@@ -25,7 +25,7 @@
 
 ## How to submit a case
 
-Send STL files (upper arch, lower arch, bite) from an intraoral scanner or CBCT, clinical photographs, and treatment goals via the Submit a Case page, email, or WhatsApp. A biomechanically sound plan is returned within 24 hours for review and approval.
+Send STL files (upper arch, lower arch, bite) from an intraoral scanner or CBCT, clinical photographs, and treatment goals via the Submit a Case page or email. A biomechanically sound plan is returned within 24 hours for review and approval.
 
 ## Pages
 
