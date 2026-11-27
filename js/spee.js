@@ -1,7 +1,7 @@
 /* SPEE ALIGNER — interactions */
 document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded', function () {
-  [initNav, initMenu, initReveal, initCounters, initFaq, initArch, initMap, initFields, initForm]
+  [initNav, initMenu, initReveal, initCounters, initFaq, initArch, initMap, initFields, initForm, initMagnetic, initParallax]
     .forEach(function (fn) { try { fn(); } catch (e) {} });
 });
 
@@ -154,22 +154,53 @@ function initArch() {
   } else render(1);
 }
 
-/* ---- Map ---- */
+/* ---- Map: lines radiating from Beirut ---- */
 function initMap() {
   var host = document.getElementById('globeMap'); if (!host || !host.dataset.map) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   fetch(host.dataset.map).then(function (r) { return r.text(); }).then(function (svg) {
     host.innerHTML = svg; var el = host.querySelector('svg'); if (!el) return;
     el.removeAttribute('width'); el.removeAttribute('height');
     host.querySelectorAll('.spg-basemap').forEach(function (n) { n.setAttribute('class', 'g-base'); });
-    host.querySelectorAll('.spg-route').forEach(function (n) { n.setAttribute('class', 'g-route'); });
-    host.querySelectorAll('.spg-endpoint').forEach(function (n) { n.setAttribute('class', 'g-end'); n.setAttribute('r', '3'); });
-    host.querySelectorAll('.spg-arrive').forEach(function (n) { n.remove(); });
-    host.querySelectorAll('.spg-pulse').forEach(function (n, i) { if (i < 5) n.setAttribute('class', 'g-pulse g-pulse-' + (i + 1)); else n.remove(); });
-    // Beirut origin hub
+    host.querySelectorAll('.spg-route,.spg-endpoint,.spg-arrive,.spg-pulse').forEach(function (n) { n.remove(); });
     var NS = 'http://www.w3.org/2000/svg', g = el.querySelector('.spg-zoom') || el.querySelector('g') || el;
-    function mk(tag, attrs) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; }
-    g.appendChild(mk('circle', { class: 'g-hub-ring', cx: 562, cy: 212, r: 4 }));
-    g.appendChild(mk('circle', { class: 'g-hub', cx: 562, cy: 212, r: 5 }));
-    var t = mk('text', { x: 562, y: 194, class: 'g-hublabel' }); t.textContent = 'Beirut'; g.appendChild(t);
+    function mk(tag, a) { var n = document.createElementNS(NS, tag); for (var k in a) n.setAttribute(k, a[k]); return n; }
+    var B = { x: 562, y: 212 };
+    var dests = [[290,218],[487,176],[165,248],[363,408],[530,380],[535,472],[635,258],[680,295],[775,320],[810,245],[832,232],[862,442]];
+    dests.forEach(function (d, i) {
+      var dx = d[0], dy = d[1], mx = (B.x + dx) / 2, my = (B.y + dy) / 2;
+      var dist = Math.hypot(dx - B.x, dy - B.y), cx = mx, cy = my - dist * 0.24;
+      var dstr = 'M' + B.x + ',' + B.y + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + dx + ',' + dy;
+      g.appendChild(mk('path', { class: 'g-route', d: dstr, style: 'animation-delay:' + (i * 0.1).toFixed(2) + 's,0s' }));
+      var end = mk('circle', { class: 'g-end', cx: dx, cy: dy, r: 2.6 }); end.style.animationDelay = (0.4 + i * 0.1).toFixed(2) + 's'; g.appendChild(end);
+      if (!reduce) {
+        var p = mk('circle', { class: 'g-pulse', cx: 0, cy: 0, r: 2.8 });
+        p.style.offsetPath = 'path("' + dstr + '")'; p.style.animationDelay = (-i * 0.42).toFixed(2) + 's';
+        g.appendChild(p);
+      }
+    });
+    g.appendChild(mk('circle', { class: 'g-hub-ring', cx: B.x, cy: B.y, r: 4 }));
+    g.appendChild(mk('circle', { class: 'g-hub', cx: B.x, cy: B.y, r: 5.5 }));
+    var t = mk('text', { x: B.x, y: B.y - 15, class: 'g-hublabel' }); t.textContent = 'Beirut'; g.appendChild(t);
   }).catch(function () {});
+}
+
+/* ---- Magnetic buttons ---- */
+function initMagnetic() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(pointer:fine)').matches) return;
+  document.querySelectorAll('.btn, .nav__cta').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect();
+      b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.22) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.3 - 2) + 'px)';
+    });
+    b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+  });
+}
+
+/* ---- Hero parallax ---- */
+function initParallax() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var field = document.getElementById('field'); if (!field) return;
+  var on = function () { var y = window.scrollY; if (y < window.innerHeight) field.style.transform = 'translateY(' + (y * 0.18) + 'px)'; };
+  window.addEventListener('scroll', on, { passive: true });
 }
